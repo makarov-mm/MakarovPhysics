@@ -8,7 +8,7 @@ uses
 
 type
   TElectron = record
-    x, y, z, t, h0, V: Extended;
+    x, y, z, t, h0, V: Double;
     enabled: Boolean;
   end;
 
@@ -32,10 +32,10 @@ type
     pfd: TPixelFormatDescriptor;
     nPixelFormat: Integer;
     ps: TPaintStruct;
-    rotation: Extended;
+    rotation: Double;
     MouseDown: Boolean;
     preX: Integer;
-    r: Extended;{distance between plates}
+    r: Double;{distance between plates}
     el: Array[1..1000] of TElectron;
     procedure SetDefaultWindowsPosition;
     procedure SetDCPixelFormat;
@@ -47,15 +47,15 @@ type
     procedure Calc;
   public
     IsRun: Boolean;
-    StartSpeed: Extended;{initial electron speed}
-    StartAngle: Extended;{electron launch angle}
-    p1, p2: Extended;{potentials}
+    StartSpeed: Double;{initial electron speed}
+    StartAngle: Double;{electron launch angle}
+    p1, p2: Double;{potentials}
   end;
 
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 
 implementation
 
@@ -63,7 +63,7 @@ uses unitFrmOptions;
 
 {$R *.dfm}
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;
@@ -77,9 +77,14 @@ procedure TfrmLibMain.SetDCPixelFormat;
 {pixel format setup}
 begin
   FillChar(pfd,SizeOf(pfd),0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DRAW_TO_WINDOW or
                  PFD_DOUBLEBUFFER;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC,@pfd);
   SetPixelFormat(DC, nPixelFormat, @pfd);
 end;
@@ -219,7 +224,7 @@ end;
 
 procedure TfrmLibMain.RenderTimerTimer(Sender: TObject);
 var
-  lp: Extended;{plate length}
+  lp: Double;{plate length}
   i: Integer;
 begin
   wglMakeCurrent(DC, HRC);
@@ -283,7 +288,7 @@ const
 var
   found: Boolean;
   i, j: Integer;
-  maxx, minx, maxy, miny, U, d, a: Extended;
+  maxx, minx, maxy, miny, U, d, a: Double;
 begin
   for j := 1 to 20 do
   begin

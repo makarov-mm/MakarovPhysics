@@ -69,7 +69,7 @@ end;
 procedure TfrmOptions.btnStartClick(Sender: TObject);
 var
   r: Boolean;
-  s: Extended;
+  s: Double;
   i: Integer;
 begin
   r := False;

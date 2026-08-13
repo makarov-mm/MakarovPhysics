@@ -61,7 +61,7 @@ type
     Paused: Boolean;{pause}
   end;
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 
 var
   frmLibMain: TfrmLibMain;
@@ -72,7 +72,7 @@ uses unitFrmGraphics, unitFrmOptions, unitFrmResults;
 
 {$R *.dfm}
 
-procedure InitLibrary(App, CallForm: THandle);
+procedure InitLibrary(App, CallForm: THandle); stdcall;
 begin
   Application.Handle := App;
   frmLibMain := TfrmLibMain.Create(Application);
@@ -457,9 +457,14 @@ procedure TfrmLibMain.SetDCPixelFormat;
 {set the pixel format}
 begin
   FillChar(pfd, SizeOf(pfd), 0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DRAW_TO_WINDOW or
                  PFD_DOUBLEBUFFER;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC, @pfd);
   SetPixelFormat(DC, nPixelFormat, @pfd);
 end;

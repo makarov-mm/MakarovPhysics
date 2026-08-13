@@ -36,19 +36,19 @@ type
     preSpeed,Speed,{angular speed}
     Accel,{angular acceleration}
     Len,{length}
-    g: Extended;{free-fall acceleration}
+    g: Double;{free-fall acceleration}
     AngleArray,{array of angles}
     SpeedArray,{array of speeds}
-    AccelArray: Array[1..250] of Extended;{array of accelerations}
+    AccelArray: Array[1..250] of Double;{array of accelerations}
     MyTime: Integer;{milliseconds in our time}
-    Period: Extended;{oscillation period}
+    Period: Double;{oscillation period}
     infotimer: Integer;
   end;
 
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 
 implementation
 
@@ -56,7 +56,7 @@ uses unitFrmPhaseTraectory;
 
 {$R *.dfm}
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;
@@ -155,9 +155,14 @@ var
   nPixelFormat: Integer;
 begin
   FillChar(pfd, SizeOf(pfd), 0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DRAW_TO_WINDOW or
                  PFD_DOUBLEBUFFER;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC, @pfd);
   SetPixelFormat(DC, nPixelFormat, @pfd);
 end;
@@ -233,7 +238,7 @@ const
   interval = 160;
 var
   i: Integer;
-  preAccel: Extended;
+  preAccel: Double;
 begin
   preSpeed := Speed;
   MyTime := MyTime + interval;

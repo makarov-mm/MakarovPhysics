@@ -11,7 +11,7 @@ type
   public
     x1,{start coordinate}
     x2,{end coordinate}
-    deflen:Extended;{initial length (without stretching or compression)}
+    deflen:Double;{initial length (without stretching or compression)}
     procedure Render;
   end;
 
@@ -22,8 +22,8 @@ const
   width=1;
   parts=4;
 var
-  step:Extended;
-  xsize:Extended;
+  step:Double;
+  xsize:Double;
   i:Word;
 begin
   xsize:=width/2;

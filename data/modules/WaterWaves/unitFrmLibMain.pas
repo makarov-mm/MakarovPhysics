@@ -45,7 +45,7 @@ type
     procedure SetDefWindowsPos;
   public
     A, B: TField;
-    n, n1: Array[-50..50, -50..50, 1..3] of Extended;//normals
+    n, n1: Array[-50..50, -50..50, 1..3] of Double;//normals
     vis: Single;//viscosity
     Ydef: Single;//Y displacement
   end;
@@ -53,7 +53,7 @@ type
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 
 implementation
 
@@ -84,7 +84,7 @@ begin
   end;
 end;
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;

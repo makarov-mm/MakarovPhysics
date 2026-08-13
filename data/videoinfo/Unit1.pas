@@ -41,9 +41,14 @@ var
   nPixelFormat:Integer;
 begin
   FillChar(pfd,SizeOf(pfd),0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags:=PFD_DOUBLEBUFFER or
                PFD_SUPPORT_OPENGL or
                PFD_DRAW_TO_WINDOW;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat:=ChoosePixelFormat(DC,@pfd);
   SetPixelFormat(DC,nPixelFormat,@pfd);
 end;

@@ -3,7 +3,9 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 
 set "CONFIG=Release"
-set "PLATFORM=Win32"
+set "PLATFORM=Win64"
+rem bmp2dat is a build-time texture packer, its bitness is irrelevant
+set "TOOLPLATFORM=Win32"
 
 rem --- Make sure the Delphi MSBuild environment is available ---
 where msbuild >nul 2>nul
@@ -24,7 +26,7 @@ msbuild physic.groupproj /t:Build /p:Config=%CONFIG% /p:Platform=%PLATFORM% /nol
 if errorlevel 1 goto :fail
 
 echo === [2/3] Building texture packer ===
-msbuild data\bmp2dat\bmp2dat.dproj /t:Build /p:Config=%CONFIG% /p:Platform=%PLATFORM% /nologo /v:m
+msbuild data\bmp2dat\bmp2dat.dproj /t:Build /p:Config=%CONFIG% /p:Platform=%TOOLPLATFORM% /nologo /v:m
 if errorlevel 1 goto :fail
 
 echo === [3/3] Packing textures ===

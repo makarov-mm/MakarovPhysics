@@ -10,7 +10,7 @@ uses
   Vcl.Dialogs, OpenGL, Vcl.ExtCtrls, MyEngine;
 
 type
-  TField = Array[-50..50, -50..50] of Extended;//height
+  TField = Array[-50..50, -50..50] of Double;//height
   TfrmLibMain = class(TForm)
     RenderTimer: TTimer;
     procedure FormCanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
@@ -44,7 +44,7 @@ type
     procedure SetDefWindowsPos;
   public
     A, B: TField;
-    n, n1: Array[-50..50, -50..50, 1..3] of Extended;//normals
+    n, n1: Array[-50..50, -50..50, 1..3] of Double;//normals
     vis: Single;//viscosity
     Ydef: Single;//Y displacement
   end;
@@ -52,7 +52,7 @@ type
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App, CallForm: THandle);
+procedure InitLibrary(App, CallForm: THandle); stdcall;
 
 implementation
 
@@ -83,7 +83,7 @@ begin
   end;
 end;
 
-procedure InitLibrary(App, CallForm:THandle);
+procedure InitLibrary(App, CallForm:THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;

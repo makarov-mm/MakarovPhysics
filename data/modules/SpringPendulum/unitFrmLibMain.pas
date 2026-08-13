@@ -40,7 +40,7 @@ type
     currPeriod,
     Freq,{Oscillation frequency}
     preSpeed, Speed,{speed}
-    Acceleration: Extended;{acceleration}
+    Acceleration: Double;{acceleration}
     SArray,{displacement}
     VArray,{speed}
     AArray: Array[1..200] of Single;{acceleration}
@@ -51,7 +51,7 @@ type
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App, CallForm: THandle);
+procedure InitLibrary(App, CallForm: THandle); stdcall;
 
 implementation
 
@@ -59,7 +59,7 @@ uses unitFrmOptions, unitFrmGraphics;
 
 {$R *.dfm}
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;
@@ -117,9 +117,14 @@ end;
 procedure TfrmLibMain.SetDCPixelFormat;
 begin
   FillChar(pfd, SizeOf(pfd), 0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DRAW_TO_WINDOW or
                  PFD_DOUBLEBUFFER;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC, @pfd);
   SetPixelFormat(DC, nPixelFormat, @pfd);
 end;
@@ -219,7 +224,7 @@ const
   dt = 1 / 4000;
 var
   i: Integer;
-  preAccel: Extended;
+  preAccel: Double;
 begin
   preSpeed := Speed;
 

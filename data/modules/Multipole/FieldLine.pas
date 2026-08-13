@@ -10,17 +10,17 @@ type
   private
     LineType:Boolean;{line type:\n                      true - field force lines\n                      false - equipotential surfaces}
     QPosition:array of record {array of charges}
-                x,y:Extended;{position}
-                q:Extended;{charge}
+                x,y:Double;{position}
+                q:Double;{charge}
               end;
     NumbOfQ:Integer;{number of charges}
     NumbOfLines:Integer;{number of lines}
     ArrayOfLines:array of record
-      x,y:Extended;
+      x,y:Double;
     end;
   public
-    constructor Create(NewLineType:Boolean; x,y:Extended);
-    procedure AddQ(x,y,q:Extended);
+    constructor Create(NewLineType:Boolean; x,y:Double);
+    procedure AddQ(x,y,q:Double);
     procedure Render;
     procedure Calculate;
   end;
@@ -28,7 +28,7 @@ type
   
 implementation
 
-constructor TFieldLine.Create(NewLineType:Boolean; x,y:Extended);
+constructor TFieldLine.Create(NewLineType:Boolean; x,y:Double);
 begin
   LineType:=NewLineType;
   NumbOfQ:=0;
@@ -38,7 +38,7 @@ begin
   ArrayOfLines[NumbOfLines-1].y:=y;
 end;
 
-procedure TFieldLine.AddQ(x,y,q:Extended);
+procedure TFieldLine.AddQ(x,y,q:Double);
 {add charge}
 begin
   inc(NumbOfQ);
@@ -68,7 +68,7 @@ const
   dL=0.01;
   k=1{9000000000};
 var
-  E,Ex,Ey:Extended;
+  E,Ex,Ey:Double;
   i:Integer;
 begin
   if LineType then

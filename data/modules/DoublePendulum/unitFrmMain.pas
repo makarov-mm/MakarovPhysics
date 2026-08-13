@@ -8,20 +8,20 @@ uses
 
 type
   vector=record{vector}
-    x,y:Extended;
+    x,y:Double;
   end;
 
   Pendulum=record{pendulum}
-    Len:Extended;{thread length}
-    mass:Extended;{weight mass}
+    Len:Double;{thread length}
+    mass:Double;{weight mass}
     Position:vector;{coordinates}
     FixedPos:vector;{attachment point coordinates}
-    Angle:Extended;{deflection angle}
-    Speed:Extended;{speed}
-    Acceleration:Extended;{acceleration}
-    preAngle:Extended;{previous angle}
-    preSpeed:Extended;{previous speed}
-    preAcceleration:Extended;{previous acceleration}
+    Angle:Double;{deflection angle}
+    Speed:Double;{speed}
+    Acceleration:Double;{acceleration}
+    preAngle:Double;{previous angle}
+    preSpeed:Double;{previous speed}
+    preAcceleration:Double;{previous acceleration}
   end;
 
   TfrmLibMain = class(TForm)
@@ -40,7 +40,7 @@ type
     quadObj1, quadObj2: GLUquadricObj;{quadric objects}
     ArrOfAngle,
     ArrOfSpeed,
-    ArrOfAccel: Array[1..2,1..250] of Extended;
+    ArrOfAccel: Array[1..2,1..250] of Double;
     infostep: Integer;{info output counter}
     procedure SetStandartWindowsPosition;
     procedure SetDCPixelFormat;
@@ -61,7 +61,7 @@ type
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App, CallForm:THandle);
+procedure InitLibrary(App, CallForm:THandle); stdcall;
 
 implementation
 
@@ -69,7 +69,7 @@ uses unitFrmTools, unitFrmResults, unitFrmGraphics, unitFormPhaseTraectory;
 
 {$R *.dfm}
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;
@@ -171,7 +171,7 @@ end;
 
 procedure TfrmLibMain.Verlet;
 var
-  tf: Array[1..2] of Extended;
+  tf: Array[1..2] of Double;
   i,k: Integer;
   dt: Double;
 
@@ -237,7 +237,7 @@ procedure TfrmLibMain.Accel;
 const
   g = 9.81;
 var
-  t, ts, t2: Extended;
+  t, ts, t2: Double;
 begin
   t := cos(DegToRad(Pendulums[1].preAngle) -
     DegToRad(Pendulums[2].preAngle));
@@ -345,9 +345,14 @@ procedure TfrmLibMain.SetDCPixelFormat;
 {pixel format setup}
 begin
   FillChar(pfd,SizeOf(pfd), 0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DRAW_TO_WINDOW or
                  PFD_DOUBLEBUFFER;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC, @pfd);
   SetPixelFormat(DC, nPixelFormat, @pfd);
 end;

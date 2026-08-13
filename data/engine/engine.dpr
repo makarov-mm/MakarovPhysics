@@ -24,15 +24,20 @@ var
   nPixelFormat: Integer;
 begin
   FillChar(pfd, Sizeof(pfd), 0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DOUBLEBUFFER or
                  PFD_DRAW_TO_WINDOW;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC, @pfd);
   SetPixelFormat(DC, nPixelFormat, @pfd);
 end;
 
-procedure CalcNormal(x1, y1, z1, x2, y2, z2, x3, y3, z3: Extended;
-  var nx, ny, nz: Extended);
+procedure CalcNormal(x1, y1, z1, x2, y2, z2, x3, y3, z3: Double;
+  var nx, ny, nz: Double);
 var
   wrki: Double;
   vx1, vy1, vz1, vx2, vy2, vz2: Double;
@@ -148,7 +153,7 @@ begin
   end;
 end;
 
-procedure DrawOneSideTexturedBox(x, y, z, dx, dy, dz: Extended);
+procedure DrawOneSideTexturedBox(x, y, z, dx, dy, dz: Double);
 {box for the menu in the main program}
 begin
   glDisable(GL_TEXTURE_2D);
@@ -200,7 +205,7 @@ begin
   glEnd;
 end;
 
-procedure DrawSkyBox(x, y, z, dx, dy, dz: Extended;
+procedure DrawSkyBox(x, y, z, dx, dy, dz: Double;
                      tex1, tex2, tex3, tex4, tex5, tex6: Integer);
 {skybox}
 const

@@ -29,7 +29,7 @@ type
     RenderTimerID: Integer;
     preX: Integer;{previous mouse position}
     IsLMouseKeyDown: Boolean;{whether the left mouse button is pressed}
-    rotation: Extended;{coordinate system rotation angle around the Y axis}
+    rotation: Double;{coordinate system rotation angle around the Y axis}
     IsRun: Boolean;{whether calculations are running}
     procedure SetDCPixelFormat;
     procedure Render;
@@ -37,7 +37,7 @@ type
     procedure UpgradeOscillList;
   public
     Oscill: TOscillSystem;{oscillator system}
-    procedure DrawBox(x, y, z, dx, dy, dz: Extended);
+    procedure DrawBox(x, y, z, dx, dy, dz: Double);
     procedure AddSpring(Sender: TObject);
     procedure AddSphere(Sender: TObject);
     procedure DelPrev(Sender: TObject);
@@ -49,13 +49,13 @@ type
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App, CallForm: THandle);
+procedure InitLibrary(App, CallForm: THandle); stdcall;
 
 implementation
 
 {$R *.dfm}
 
-procedure InitLibrary(App, CallForm: THandle);
+procedure InitLibrary(App, CallForm: THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;
@@ -89,7 +89,7 @@ end;
 procedure TfrmLibMain.AddSpring(Sender: TObject);
 {add spring}
 var
-  k, len, dx: Extended;
+  k, len, dx: Double;
 begin
   frmOptions.CorrectDelimiters;
   k := 0; len := 0; dx := 0;
@@ -111,7 +111,7 @@ end;
 procedure TfrmLibMain.AddSphere(Sender: TObject);
 {add weight}
 var
-  mass, radius: Extended;
+  mass, radius: Double;
 begin
   frmOptions.CorrectDelimiters;
   mass := 0; radius := 0;
@@ -164,14 +164,19 @@ procedure TfrmLibMain.SetDCPixelFormat;
 {pixel format setup}
 begin
   FillChar(pfd, SizeOf(pfd), 0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DRAW_TO_WINDOW or
                  PFD_DOUBLEBUFFER;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC, @pfd);
   SetPixelFormat(DC, nPixelFormat, @pfd);
 end;
 
-procedure TfrmLibMain.DrawBox(x, y, z, dx, dy, dz: Extended);
+procedure TfrmLibMain.DrawBox(x, y, z, dx, dy, dz: Double);
 {rectangular parallelepiped}
 begin
   glBegin(GL_QUADS);

@@ -14,7 +14,7 @@ type
     procedure Execute;override;
     procedure ShowInfo;
   private
-    i, j, k: Extended;
+    i, j, k: Double;
   end;
 
 implementation

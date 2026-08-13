@@ -17,7 +17,7 @@ Each simulation is designed to demonstrate the underlying physical behavior thro
 
 ## Technical Details
 
-- Language: Delphi 12 (Community Edition), Win32 target  
+- Language: Delphi 12 (Community Edition), Win64 target  
 - Graphics: OpenGL  
 - Rendering: custom real-time rendering logic  
 - Simulation: numerical approximation of physical systems  
@@ -55,8 +55,11 @@ Manual build:
 - Requires Embarcadero Delphi 12 (Community Edition is sufficient).
 - Open `physic.groupproj` and build the whole group, or build individual
   `.dproj` projects.
-- Target platform: Win32. This keeps the original `Extended` ABI used across the
-  module/engine boundary and the legacy fixed-function OpenGL path.
+- Target platform: Win64. All floating point crossing the module/engine
+  boundary is `Double`, so the ABI no longer depends on the target bitness.
+  The launcher and every DLL must be built for the same platform: a Win64
+  `physic.exe` silently refuses to load a leftover Win32 module DLL.
+  Delete any stale binaries from a previous Win32 build before rebuilding.
 - Build order: `engine` and `MakarovTools` first, then the modules, then
   `physic`. The project group is already arranged in this order.
 - Output goes straight into the runtime layout: `physic.exe` in the root,
@@ -87,6 +90,36 @@ brought up to date for Delphi 12 without changing its structure or behavior:
   hover to highlight, click to launch) using OpenGL selection-buffer picking.
 - Replaced the skybox textures with a procedurally generated gradient sky
   (seamless, no third-party assets) to avoid any licensing uncertainty.
+
+## Win64 port
+
+The project now targets Win64 by default. What changed:
+
+- Every `Extended` in the sources became `Double`. On Win64 Delphi maps
+  `Extended` to `Double` anyway, so the old declarations were quietly changing
+  size depending on the target; making it explicit removes that trap from the
+  `engine.dll` exports (`DrawSkyBox`, `DrawOneSideTexturedBox`, `CalcNormal`)
+  and from the module physics code.
+- The launcher stored module handles in `Array[1..10] of LongWord`. On Win64 an
+  `HMODULE` is 64 bits wide, so the handle was being truncated before it reached
+  `GetProcAddress`. The array is now `Array[1..10] of HMODULE`.
+- `InitLibrary` and the matching `TLibProc` are declared `stdcall` on both
+  sides instead of relying on the default register convention.
+- Added the missing `Base_Win64` build configuration groups to the `.dproj`
+  files, and switched `build.bat` to `Platform=Win64`. The `bmp2dat` texture
+  packer stays Win32; it is a build-time tool and its bitness is irrelevant.
+
+Two unrelated defects were fixed at the same time:
+
+- The chart forms in `Rocket`, `Oscillator` and `Pendulum` still carried
+  `XValues.Multiplier` / `YValues.Multiplier` in their `.dfm` files. That
+  property belonged to the TeeChart version shipped with Delphi 7 and no longer
+  exists. DFM text is not validated at compile time, so the form only failed at
+  run time with `Property Multiplier does not exist`, which left the module
+  half-initialised and produced a follow-up access violation.
+- `TPixelFormatDescriptor` was zero-filled and then only `dwFlags` was set,
+  leaving `nSize`, `nVersion`, `iPixelType`, `cColorBits` and `cDepthBits` at
+  zero. All ten call sites now fill the descriptor properly.
 
 ## Features
 

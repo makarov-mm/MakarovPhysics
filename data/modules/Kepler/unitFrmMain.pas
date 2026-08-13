@@ -34,20 +34,20 @@ type
     procedure SetDefaultWindowsPosition;
     procedure Calculate;
   public
-    ArrX, ArrY, ArrSX, ArrSY: Array[1..segsCount] of Extended;{arrays}
+    ArrX, ArrY, ArrSX, ArrSY: Array[1..segsCount] of Double;{arrays}
     PlanetMass,{planet mass}
     SatelliteMass,{object mass}
     PlanetRadius,{planet radius}
     cX, cY,{object coordinates}
     speedX, speedY,{object speed}
-    accelX, accelY: Extended;{object acceleration}
+    accelX, accelY: Double;{object acceleration}
     IsRun: Boolean;
   end;
 
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 
 implementation
 
@@ -55,7 +55,7 @@ uses unitFrmOptions, unitFrmResult, unitFrmGraphics;
 
 {$R *.dfm}
 
-procedure InitLibrary(App, CallForm: THandle);
+procedure InitLibrary(App, CallForm: THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;
@@ -108,7 +108,7 @@ const
   dt = 1 / 250000;
 var
   i: Integer;
-  taccel: Extended;
+  taccel: Double;
 begin
   taccel := frmOptions.tbTime.Position;
   for i := 1 to 10000 do
@@ -218,9 +218,14 @@ end;
 procedure TfrmLibMain.SetDCPixelFormat;
 begin
   FillChar(pfd, SizeOf(pfd), 0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DRAW_TO_WINDOW or
                  PFD_DOUBLEBUFFER;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC, @pfd);
   SetPixelFormat(DC, nPixelFormat, @pfd);
 end;

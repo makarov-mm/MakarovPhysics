@@ -82,8 +82,8 @@ const
   dL = 0.005;
 var
   i, j, m: Integer;
-  x, y, x0, y0: Extended;
-  E, Ey, Ex, r, s: Extended;
+  x, y, x0, y0: Double;
+  E, Ey, Ex, r, s: Double;
 begin
   if not (ArrOfElements[Curr].sign <= 0) then
   begin

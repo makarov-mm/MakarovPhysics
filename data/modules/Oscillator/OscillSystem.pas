@@ -7,7 +7,7 @@ uses
 
 type
   {array for storing values}
-  TMyArr = array[1..250] of Extended;
+  TMyArr = array[1..250] of Double;
 
   {spring class}
   TSpring = class
@@ -15,7 +15,7 @@ type
     x1,{start coordinate}
     x2,{end coordinate}
     deflen,{initial length (without stretching or compression)}
-    k:Extended;{stiffness}
+    k:Double;{stiffness}
     procedure Render;
   end;
 
@@ -23,19 +23,19 @@ type
   TSphere = class
   private
     quadobj:GLUQuadricObj;
-    procedure UpgradeArrays(x1,x2,deflen:Extended);
+    procedure UpgradeArrays(x1,x2,deflen:Double);
   public
     mass,{mass}
     radius,{radius}
     x,{center coordinate}
     speed,{speed}
-    acceleration:Extended;{acceleration}
+    acceleration:Double;{acceleration}
     ArrOfX,{array of displacements}
     ArrOfSpeed,{array of speeds}
     ArrOfAcceleration:TMyArr;{array of accelerations}
     constructor Create;
     destructor Destroy;override;
-    procedure Render(x1,x2,deflen:Extended);
+    procedure Render(x1,x2,deflen:Double);
   end;
 
   {oscillator system class}
@@ -48,13 +48,13 @@ type
   public
     ArrOfSprings:Array of TSpring;{array of springs}
     ArrOfSpheres:Array of TSphere;{array of weights}
-    minX,maxX:Extended;{minimum and maximum coordinates in the system}
+    minX,maxX:Double;{minimum and maximum coordinates in the system}
     constructor Create(ParentHandle:THandle);
     destructor Destroy;override;
     function Render(IsRun,CollisionDetection:Boolean):Boolean;
     procedure DrawGraphic(numb,param:Integer);
-    procedure AddSphere(mass,radius:Extended);
-    procedure AddSpring(k,len,dx:Extended);
+    procedure AddSphere(mass,radius:Double);
+    procedure AddSpring(k,len,dx:Double);
     procedure DelPrev;
     procedure DelAll;
     function GetInfo(numb:Integer):ShortString;
@@ -71,8 +71,8 @@ const
   width=0.5;
   parts=5;
 var
-  step:Extended;
-  xsize:Extended;
+  step:Double;
+  xsize:Double;
   i:Word;
 begin
   xsize:=width/2;
@@ -111,7 +111,7 @@ begin
   Inherited Destroy;
 end;
 
-procedure TSphere.UpgradeArrays(x1,x2,deflen:Extended);
+procedure TSphere.UpgradeArrays(x1,x2,deflen:Double);
 var
   i:Integer;
 begin
@@ -126,7 +126,7 @@ begin
   ArrOfAcceleration[250]:=acceleration;
 end;
 
-procedure TSphere.Render(x1,x2,deflen:Extended);
+procedure TSphere.Render(x1,x2,deflen:Double);
 begin
   UpgradeArrays(x1,x2,deflen);
   glColor3f(1,1,1);
@@ -244,11 +244,11 @@ begin
   Inherited Destroy;
 end;
 
-procedure TOscillSystem.AddSphere(mass,radius:Extended);
+procedure TOscillSystem.AddSphere(mass,radius:Double);
 {add weight}
 var
   i:Integer;
-  currLen:Extended;
+  currLen:Double;
 begin
   if NumbOfSprings=(NumbOfSpheres+1) then
   begin
@@ -269,11 +269,11 @@ begin
     MessageBox(Handle,'Add a spring first','Error',MB_OK);
 end;
 
-procedure TOscillSystem.AddSpring(k,len,dx:Extended);
+procedure TOscillSystem.AddSpring(k,len,dx:Double);
 {add spring}
 var
   i:Integer;
-  currLen:Extended;
+  currLen:Double;
 begin
   if NumbOfSprings=NumbOfSpheres then
   begin

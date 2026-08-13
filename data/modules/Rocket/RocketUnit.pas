@@ -15,7 +15,7 @@ type
     H1,{First stage height}
     H2,{Second stage height}
     mass,{rocket mass without fuel}
-    reactSpeed: Extended;{jet speed}
+    reactSpeed: Double;{jet speed}
     SpeedDiagram: Array[1..500] of Single;
     HDiagram: Array[1..500] of Single;
     AccelDiagram: Array[1..500] of Single;
@@ -25,18 +25,18 @@ type
   public
     Speed,{speed}
     Acceleration,{acceleration}
-    H: Extended;{Height}
+    H: Double;{Height}
     IsRun: Boolean;
     FlyTime: Int64;{flight time}
     {fuel}
     fuel: Array[1..3] of record
-      mass, speed:Extended;
+      mass, speed:Double;
     end;
     constructor Create;
     destructor Destroy;override;
     procedure Draw(param:Boolean);
     procedure ReturnToBase;
-    procedure CanStart(m, rs, fm1, fs1, fm2, fs2, fm3, fs3:Extended);
+    procedure CanStart(m, rs, fm1, fs1, fm2, fs2, fm3, fs3:Double);
     procedure Calc;
     procedure DrawDiagram;
     procedure UpgradeArrays;
@@ -97,7 +97,7 @@ begin
   end;
 end;
 
-procedure TRocket.CanStart(m,rs,fm1,fs1,fm2,fs2,fm3,fs3:Extended);
+procedure TRocket.CanStart(m,rs,fm1,fs1,fm2,fs2,fm3,fs3:Double);
 {launches the rocket once the stand drops away}
 begin
   if not IsRun then

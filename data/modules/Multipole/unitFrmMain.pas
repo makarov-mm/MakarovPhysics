@@ -39,7 +39,7 @@ type
 var
   frmLibMain: TfrmLibMain;
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 
 implementation
 
@@ -125,7 +125,7 @@ begin
   frmOptions.btnCalc.Enabled := True;
 end;
 
-procedure InitLibrary(App,CallForm:THandle);
+procedure InitLibrary(App,CallForm:THandle); stdcall;
 {Library initialization}
 begin
   Application.Handle := App;
@@ -140,9 +140,14 @@ procedure TfrmLibMain.SetDCPixelFormat;
 {pixel format setup}
 begin
   FillChar(pfd,SizeOf(pfd),0);
+  pfd.nSize      := SizeOf(pfd);
+  pfd.nVersion   := 1;
   pfd.dwFlags := PFD_SUPPORT_OPENGL or
                  PFD_DRAW_TO_WINDOW or
                  PFD_DOUBLEBUFFER;
+  pfd.iPixelType := PFD_TYPE_RGBA;
+  pfd.cColorBits := 32;
+  pfd.cDepthBits := 24;
   nPixelFormat := ChoosePixelFormat(DC, @pfd);
   SetPixelFormat(DC,nPixelFormat, @pfd);
 end;

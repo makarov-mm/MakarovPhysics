@@ -108,7 +108,7 @@ end;
 procedure TfrmTools.btnStartClick(Sender: TObject);
 var
   r, n: Boolean;
-  tmp:Extended;
+  tmp:Double;
 begin
   r := False; n := False;
   if not frmLibMain.IsPaused then

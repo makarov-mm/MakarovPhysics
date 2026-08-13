@@ -7,7 +7,7 @@ uses
   Dialogs, OpenGL, MyEngine, StdCtrls, XPMan, ComCtrls, ExtCtrls, Math;
 
 type
-  TLibProc = procedure (App, CallForm:THandle);
+  TLibProc = procedure (App, CallForm: THandle); stdcall;
   TfrmMain = class(TForm)
     pnlMain: TPanel;
     imgLoading: TImage;
@@ -33,7 +33,7 @@ type
   private
     DC: HDC;
     HRC: HGLRC;
-    Handles: Array[1..10] of LongWord;
+    Handles: Array[1..10] of HMODULE;
     rotate: Integer;    // current carousel angle
     mouseX: Integer;    // last cursor X (drives rotation); -1 until first move
     hovered: Integer;   // centered panel that gets the highlight frame
@@ -70,7 +70,21 @@ begin
   begin
     RenderTimer.Enabled := False;
     Enabled := False;
-    InitLibrary(Application.Handle, Handle);
+    try
+      InitLibrary(Application.Handle, Handle);
+    except
+      on E: Exception do
+      begin
+        // The module failed to start. Without this the launcher would stay
+        // disabled forever, waiting for a WM_USER that never arrives.
+        Enabled := True;
+        mouseX := ClientWidth div 2;
+        hovered := 0;
+        RenderTimer.Enabled := True;
+        MessageBox(Handle, PChar('Module failed to start:'#13#10 + E.Message),
+                   'Error', MB_OK or MB_ICONERROR);
+      end;
+    end;
   end else
     MessageBox(Handle, 'Can''t find InitLibrary procedure', 'Error', MB_OK or MB_ICONERROR);
 end;
@@ -264,8 +278,14 @@ begin
 
     Finalize(texarr);
     Loading2;
-    pnlMain.Hide;
+
+    // Draw and swap one frame while the loading panel is still up. Without
+    // this the client area shows an uninitialised GL back buffer (black)
+    // from pnlMain.Hide until the first RenderTimer tick.
     FormResize(nil);
+    RenderTimerTimer(nil);
+
+    pnlMain.Hide;
     RenderTimer.Enabled := True;
   end;
 end;
@@ -338,7 +358,7 @@ begin
   BeginPaint(Handle, ps);
   wglMakeCurrent(DC, HRC);
   frmMain.Resize;
-  glClearColor(0, 1, 0, 1);
+  glClearColor(0, 0, 0, 1);
   glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT);
   glLoadIdentity;
 

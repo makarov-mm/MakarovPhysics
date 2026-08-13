@@ -10,13 +10,13 @@ type
   ['{EE32AD4C-F3C6-463B-A75B-BD0933DDE586}']
     procedure Calc;
     procedure Render;
-    procedure AddElement(x,y:Extended; sign:Integer);
+    procedure AddElement(x,y:Double; sign:Integer);
   end;
 
   TFields = class(TInterfacedObject, IFields)
   private
     ArrOfElements:Array of record
-      x, y: Extended;
+      x, y: Double;
       sign: Integer;
     end;
     HowManyLines: Integer;
@@ -25,7 +25,7 @@ type
   public
     procedure Calc;
     procedure Render;
-    procedure AddElement(x, y: Extended; sign: Integer);
+    procedure AddElement(x, y: Double; sign: Integer);
     constructor Create(HowManyFieldLines: Integer);
     destructor Destroy; override;
   end;
@@ -56,7 +56,7 @@ begin
     ArrOfFields[i].Render;
 end;
 
-procedure TFields.AddElement(x, y: Extended; sign: Integer);
+procedure TFields.AddElement(x, y: Double; sign: Integer);
 begin
   inc(NumbOfElements);
   SetLength(ArrOfElements,NumbOfElements);
