@@ -286,7 +286,7 @@ end;
 procedure TfrmLibMain.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);
 begin
-  if frmOptions.Visible then Resize := False;
+  if Assigned(frmOptions) and frmOptions.Visible then Resize := False;
 end;
 
 procedure TfrmLibMain.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -301,18 +301,23 @@ begin
   DeleteDC(DC);
 
   {destroying the oscillator system}
-  Oscill.Destroy;
+  FreeAndNil(Oscill);
 
   {destroying forms}
-  frmOptions.Destroy;
-  frmGraphics.Destroy;
+  FreeAndNil(frmOptions);
+  FreeAndNil(frmGraphics);
   {module shutdown}
   SendMessage(CallerForm, WM_USER, 0, 0);
-  Destroy;
+
+  {the VCL still touches the form after this handler returns,
+   so it must not be destroyed here}
+  Action := caFree;
+  frmLibMain := nil;
 end;
 
 procedure RenderTimerTick(AHwnd: HWND; AMsg: UINT; AEvent: UINT_PTR; ATime: DWORD); stdcall;
 begin
+  if frmLibMain = nil then Exit;
   frmLibMain.Render;
 end;
 

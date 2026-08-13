@@ -233,10 +233,10 @@ var
 begin
   if NumbOfSpheres>0 then
     for i:=0 to NumbOfSpheres-1 do
-      ArrOfSpheres[i].Destroy;
+      ArrOfSpheres[i].Free;
   if NumbOfSprings>0 then
     for i:=0 to NumbOfSprings-1 do
-      ArrOfSprings[i].Destroy;
+      ArrOfSprings[i].Free;
   Finalize(ArrOfSprings);
   Finalize(ArrOfSpheres);
   NumbOfSprings:=0;
@@ -301,13 +301,13 @@ begin
   if NumbOfSprings>NumbOfSpheres then
   begin
     dec(NumbOfSprings);
-    ArrOfSprings[NumbOfSprings].Destroy;
+    ArrOfSprings[NumbOfSprings].Free;
     SetLength(ArrOfSprings,NumbOfSprings);
   end else
     if NumbOfSpheres>0 then
     begin
       dec(NumbOfSpheres);
-      ArrOfSpheres[NumbOfSpheres].Destroy;
+      ArrOfSpheres[NumbOfSpheres].Free;
       SetLength(ArrOfSpheres,NumbOfSpheres);
     end;
   if (NumbOfSprings=0) and (NumbOfSpheres=0) then
@@ -372,10 +372,10 @@ begin
     MessageBox(Handle,'Nothing left to delete','Error',MB_OK);
   if NumbOfSpheres>0 then
     for i:=0 to NumbOfSpheres-1 do
-      ArrOfSpheres[i].Destroy;
+      ArrOfSpheres[i].Free;
   if NumbOfSprings>0 then
     for i:=0 to NumbOfSprings-1 do
-      ArrOfSprings[i].Destroy;
+      ArrOfSprings[i].Free;
   SetLength(ArrOfSprings,0);
   SetLength(ArrOfSpheres,0);
   NumbOfSprings:=0;

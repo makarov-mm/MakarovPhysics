@@ -225,10 +225,10 @@ end;
 
 procedure TfrmLibMain.FormDestroy(Sender: TObject);
 begin
-  frmOptions.Destroy;
-  frmResults.Destroy;
-  frmGraph.Destroy;
-  frmPhaseTraectory.Destroy;
+  FreeAndNil(frmOptions);
+  FreeAndNil(frmResults);
+  FreeAndNil(frmGraph);
+  FreeAndNil(frmPhaseTraectory);
 end;
 
 procedure TfrmLibMain.Calculate;
@@ -319,7 +319,7 @@ end;
 procedure TfrmLibMain.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);
 begin
-  if frmOptions.Visible then Resize := False;
+  if Assigned(frmOptions) and frmOptions.Visible then Resize := False;
 end;
 
 procedure TfrmLibMain.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -338,7 +338,11 @@ begin
   ReleaseDC(Handle, DC);
   DeleteDC(DC);
   SendMessage(CallerForm, WM_USER, 0, 0);
-  Destroy;
+
+  {the VCL still touches the form after this handler returns,
+   so it must not be destroyed here}
+  Action := caFree;
+  frmLibMain := nil;
 end;
 
 procedure TfrmLibMain.FormCreate(Sender: TObject);

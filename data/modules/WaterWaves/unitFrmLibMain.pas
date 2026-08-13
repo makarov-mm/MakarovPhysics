@@ -97,20 +97,24 @@ end;
 procedure TfrmLibMain.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);
 begin
-  if frmOptions.Visible then Resize := False;
+  if Assigned(frmOptions) and frmOptions.Visible then Resize := False;
 end;
 
 procedure TfrmLibMain.FormClose(Sender: TObject; var Action: TCloseAction);
 {module shutdown}
 begin
   RenderTimer.Enabled := False;
-  frmOptions.Destroy;
+  FreeAndNil(frmOptions);
   wglMakeCurrent(0, 0);
   wglDeleteContext(HRC);
   ReleaseDC(Handle, DC);
   DeleteDC(DC);
   SendMessage(CallerForm, WM_USER, 0, 0);
-  frmLibMain:=NIL;
+
+  {the VCL still touches the form after this handler returns,
+   so it must not be destroyed here}
+  Action := caFree;
+  frmLibMain := nil;
 end;
 
 procedure TfrmLibMain.DrawQuad(x1, y1, z1,

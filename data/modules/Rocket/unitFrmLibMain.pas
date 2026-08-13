@@ -443,6 +443,7 @@ end;
 procedure TimerTick(AHwnd: HWND; AMsg: UINT; AEvent: UINT_PTR; ATime: DWORD); stdcall;
 {OnTimer event}
 begin
+  if frmLibMain = nil then Exit;
   BeginPaint(frmLibMain.Handle, frmLibMain.ps);
   wglMakeCurrent(frmLibMain.DC, frmLibMain.HRC);
   glClear(GL_COLOR_BUFFER_BIT or
@@ -627,22 +628,19 @@ end;
 procedure TfrmLibMain.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);
 begin
-  if frmOptions.Visible then Resize := False;
+  if Assigned(frmOptions) and frmOptions.Visible then Resize := False;
 end;
 
 procedure TfrmLibMain.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  frmOptions.Free;
-  frmResults.Free;
-  frmGraphics.Free;
+  FreeAndNil(frmOptions);
+  FreeAndNil(frmResults);
+  FreeAndNil(frmGraphics);
 
   {removing classes}
-  InfoThread.Destroy;
-  InfoThread := nil;
-  Rocket.Destroy;
-  Rocket := nil;
-  RocketBase.Destroy;
-  RocketBase := nil;
+  FreeAndNil(InfoThread);
+  FreeAndNil(Rocket);
+  FreeAndNil(RocketBase);
 
   {removing timer}
   KillTimer(Handle, 1);
@@ -654,6 +652,11 @@ begin
   DeleteDC(DC);
 
   SendMessage(CallerForm, WM_USER, 0, 0);
+
+  {the VCL still touches the form after this handler returns,
+   so it must not be destroyed here}
+  Action := caFree;
+  frmLibMain := nil;
 end;
 
 end.

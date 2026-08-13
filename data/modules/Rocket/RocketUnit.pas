@@ -247,9 +247,9 @@ var
   i: Integer;
 begin
   Inherited Destroy;
-  ParticleSystem1.Destroy;
+  ParticleSystem1.Free;
   ParticleSystem1 := nil;
-  ParticleSystem2.Destroy;
+  ParticleSystem2.Free;
   ParticleSystem2 := nil;
 
   for i := 1 to 4 do

@@ -164,16 +164,16 @@ end;
 procedure TfrmLibMain.FormCanResize(Sender: TObject; var NewWidth,
   NewHeight: Integer; var Resize: Boolean);
 begin
-  if frmOptions.Visible then Resize := False;
+  if Assigned(frmOptions) and frmOptions.Visible then Resize := False;
 end;
 
 procedure TfrmLibMain.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  MySpring.Destroy;
+  FreeAndNil(MySpring);
 
   {removing additional forms}
-  frmOptions.Destroy;
-  frmGraphics.Destroy;
+  FreeAndNil(frmOptions);
+  FreeAndNil(frmGraphics);
 
   {OpenGL shutdown}
   gluDeleteQuadric(quadObj);
@@ -184,7 +184,11 @@ begin
 
   {module shutdown}
   SendMessage(CallerForm, WM_USER, 0, 0);
-  Destroy;
+
+  {the VCL still touches the form after this handler returns,
+   so it must not be destroyed here}
+  Action := caFree;
+  frmLibMain := nil;
 end;
 
 procedure TfrmLibMain.FormShow(Sender: TObject);
