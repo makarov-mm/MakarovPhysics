@@ -1,5 +1,15 @@
 # MakarovPhysics
 
+[![license MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Delphi](https://img.shields.io/badge/Delphi-EE1F35?logo=delphi&logoColor=white)
+![OpenGL](https://img.shields.io/badge/OpenGL-5586A4?logo=opengl&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D6)
+
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/makarov-mm?style=flat&logo=github)](https://github.com/sponsors/makarov-mm)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/makarov-mm/)
+[![Threads](https://img.shields.io/badge/Threads-000000?logo=threads&logoColor=white)](https://www.threads.net/@m.m.makarov)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/m.m.makarov/)
+
 A collection of interactive simulations for visualizing various physical processes in real time.
 
 The project focuses on combining numerical modeling with graphical representation to better understand dynamic systems.
@@ -143,6 +153,4 @@ The project reflects practical experimentation with graphics and simulation conc
 
 ## Support
 
-If you found this project interesting or useful, you can support my work:
-
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/makarov-mm?style=flat&logo=github)](https://github.com/sponsors/makarov-mm)
+If you found this project interesting or useful, you can [support my work on GitHub Sponsors](https://github.com/sponsors/makarov-mm).
