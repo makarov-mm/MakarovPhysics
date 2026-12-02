@@ -250,10 +250,12 @@ end;
 
 procedure TfrmLibMain.FormResize(Sender: TObject);
 begin
+  if (ClientWidth <= 0) or (ClientHeight <= 0) then
+    Exit;
   glViewport(0, 0, ClientWidth, ClientHeight);
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity;
-  gluPerspective(30, ClientHeight / ClientWidth, 1, 1000);
+  gluPerspective(30, ClientWidth / ClientHeight, 1, 1000);
   glMatrixMode(GL_MODELVIEW);
   glLoadIdentity;
 end;

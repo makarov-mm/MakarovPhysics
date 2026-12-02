@@ -585,6 +585,8 @@ end;
 procedure TfrmLibMain.FormResize(Sender: TObject);
 {adjust OpenGL output when the window is resized}
 begin
+  if (ClientWidth <= 0) or (ClientHeight <= 0) then
+    Exit;
   glViewport(0, 0, ClientWidth, ClientHeight);
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity;

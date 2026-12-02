@@ -214,6 +214,8 @@ end;
 
 procedure TfrmLibMain.FormResize(Sender: TObject);
 begin
+  if (ClientWidth <= 0) or (ClientHeight <= 0) then
+    Exit;
   glViewPort(0, 0, ClientWidth, ClientHeight);
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity;
